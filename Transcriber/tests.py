@@ -1,18 +1,31 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
+from .process import transcribe
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+class TranscriberProcessTests(TestCase):
+    def test_transcribe(self):
+        self.assertEqual(transcribe("ATGC"), "AUGC")
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+    def test_lowercase(self):
+        self.assertEqual(transcribe("atgc"), "AUGC")
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            transcribe(" ")
+
+    def test_rna_input_raises(self):
+        with self.assertRaises(ValueError):
+            transcribe("AUGC")
+
+
+class TranscriberViewTests(TestCase):
+    def test_get(self):
+        response = self.client.get(reverse("transcriber"))
         self.assertEqual(response.status_code, 200)
+
+    def test_post_valid(self):
+        response = self.client.post(reverse("transcriber"), {"post": "atgc"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "AUGC")

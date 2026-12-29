@@ -1,41 +1,40 @@
-from django.conf.urls import include, url
-
 from django.contrib import admin
-admin.autodiscover()
+from django.contrib.auth import views as auth_views
+from django.urls import path
 
-import hello.views
-import ReverseComplement.views
+import BaseDistribution.views
 import ComputeGC.views
 import ConsensusSequence.views
-import BaseDistribution.views
-import Transcriber.views
-import Translator.views
+import Data.views
 import HammingDistance.views
 import ParamFibo.views
 import ParseMotif.views
 import ProbabilityDom.views
-import Data.views                                  
+import ReverseComplement.views
+import Transcriber.views
+import Translator.views
+import hello.views
 
-
-# Url patterns for this site
 
 urlpatterns = [
-    url(r'^$', hello.views.index, name='index'),
-    url(r'^db', Data.views.db, name='db'),
-    url(r'^about', hello.views.about, name='about'),
-    url(r'^contact', hello.views.contact, name='contact'),
-    url(r'^reversecomplement', ReverseComplement.views.HomeView.as_view(), name='form'),
-    url(r'^computegc', ComputeGC.views.HomeView.as_view(), name='form'),
-    url(r'^consensussequence', ConsensusSequence.views.HomeView.as_view(), name='form'),
-    url(r'^basedistribution', BaseDistribution.views.HomeView.as_view(), name='form'),
-    url(r'^transcriber', Transcriber.views.HomeView.as_view(), name='form'),
-    url(r'^translator', Translator.views.HomeView.as_view(), name='form'),
-    url(r'^hammingdistance', HammingDistance.views.HomeView.as_view(), name='form'),
-    url(r'^paramfibo', ParamFibo.views.HomeView.as_view(), name='form'),
-    url(r'^parsemotif', ParseMotif.views.HomeView.as_view(), name='form'),
-    url(r'^probabilitydom', ProbabilityDom.views.HomeView.as_view(), name='form'),
-    url(r'^admin/', include(admin.site.urls)),
-    url(r'^dnaupload', Data.views.DNAView.as_view(), name='form'),
-    url(r'^rnaupload', Data.views.RNAView.as_view(), name='form'),
-    url(r'^peptideupload', Data.views.PeptideView.as_view(), name='form')
+    path("", hello.views.index, name="index"),
+    path("db", Data.views.db, name="db"),
+    path("about", hello.views.about, name="about"),
+    path("contact", hello.views.contact, name="contact"),
+    path("login", auth_views.LoginView.as_view(template_name="registration/login.html"), name="login"),
+    path("logout", hello.views.logout_view, name="logout"),
+    path("reversecomplement", ReverseComplement.views.HomeView.as_view(), name="reversecomplement"),
+    path("computegc", ComputeGC.views.HomeView.as_view(), name="computegc"),
+    path("consensussequence", ConsensusSequence.views.HomeView.as_view(), name="consensussequence"),
+    path("basedistribution", BaseDistribution.views.HomeView.as_view(), name="basedistribution"),
+    path("transcriber", Transcriber.views.HomeView.as_view(), name="transcriber"),
+    path("translator", Translator.views.HomeView.as_view(), name="translator"),
+    path("hammingdistance", HammingDistance.views.HomeView.as_view(), name="hammingdistance"),
+    path("paramfibo", ParamFibo.views.HomeView.as_view(), name="paramfibo"),
+    path("parsemotif", ParseMotif.views.HomeView.as_view(), name="parsemotif"),
+    path("probabilitydom", ProbabilityDom.views.HomeView.as_view(), name="probabilitydom"),
+    path("admin/", admin.site.urls),
+    path("dnaupload", Data.views.DNAView.as_view(), name="dnaupload"),
+    path("rnaupload", Data.views.RNAView.as_view(), name="rnaupload"),
+    path("peptideupload", Data.views.PeptideView.as_view(), name="peptideupload"),
 ]

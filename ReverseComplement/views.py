@@ -1,44 +1,31 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.models import AnonymousUser, User
-from django.http import HttpResponse
+from django.shortcuts import render
 from django.views.generic import TemplateView
+
 from .forms import HomeForm
 from .process import reverseComplement
 
-from .models import *
-
-
-# Default view for this app
 
 class HomeView(TemplateView):
+    template_name = "ReverseComplement/form.html"
 
-	# Define the template
-	template_name = 'ReverseComplement/form.html'
+    def get(self, request):
+        return render(request, self.template_name, {"form": HomeForm()})
 
-	# Handle HTTP GET requests
-
-	def get(self, request):
-
-		# Define the form
-		form = HomeForm()
-
-		# Render the page
-		args = {'form': form,}
-		return render(request, self.template_name, args)
-
-	# Handle HTTP POST requests
-
-	def post(self, request):
-
-		# Define the form
-		form = HomeForm(request.POST)
-
-		# Validate input
-		if form.is_valid():
-			posted = form.cleaned_data['post']
-			text = reverseComplement(form.cleaned_data['post'])
-			form = HomeForm()											
-
-		# Render the page
-		args = {'form': form, 'posted': posted, 'text': text}
-		return render(request, self.template_name, args)
+    def post(self, request):
+        form = HomeForm(request.POST)
+        posted = ""
+        text = ""
+        error = ""
+        if form.is_valid():
+            posted = form.cleaned_data["post"]
+            try:
+                text = reverseComplement(posted)
+            except ValueError as exc:
+                error = str(exc)
+        else:
+            error = "Enter a DNA or RNA sequence."
+        return render(
+            request,
+            self.template_name,
+            {"form": form, "posted": posted, "text": text, "error": error},
+        )

@@ -1,18 +1,39 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
+from .process import reverseComplement
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+class ReverseComplementProcessTests(TestCase):
+    def test_dna(self):
+        self.assertEqual(reverseComplement("ATGC"), "GCAT")
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+    def test_lowercase_and_whitespace(self):
+        self.assertEqual(reverseComplement("at gc\n"), "GCAT")
+
+    def test_rna(self):
+        self.assertEqual(reverseComplement("AUGC"), "GCAU")
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            reverseComplement("   ")
+
+    def test_invalid_raises(self):
+        with self.assertRaises(ValueError):
+            reverseComplement("ATBX")
+
+
+class ReverseComplementViewTests(TestCase):
+    def test_get(self):
+        response = self.client.get(reverse("reversecomplement"))
         self.assertEqual(response.status_code, 200)
+
+    def test_post_valid(self):
+        response = self.client.post(reverse("reversecomplement"), {"post": "atgc"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "GCAT")
+
+    def test_post_invalid_does_not_500(self):
+        response = self.client.post(reverse("reversecomplement"), {"post": "xyz"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Invalid bases")

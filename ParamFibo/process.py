@@ -1,24 +1,29 @@
-from __future__ import division
-import numpy as np
-import re as re
+# population() returns rabbit pairs after n generations with k offspring pairs.
+
+MAX_N = 40
+MAX_K = 10
 
 
-# population() returns the population after n generations with k offspring per generation
+def _as_int(value, label):
+    text = str(value).strip()
+    if text.startswith("+"):
+        text = text[1:]
+    if not text.isdigit():
+        raise ValueError(f"{label} must be an integer.")
+    return int(text)
+
 
 def population(n, k):
+    n = _as_int(n, "n")
+    k = _as_int(k, "k")
+    if n < 1 or n > MAX_N:
+        raise ValueError(f"n must be between 1 and {MAX_N}.")
+    if k < 1 or k > MAX_K:
+        raise ValueError(f"k must be between 1 and {MAX_K}.")
+    if n <= 2:
+        return 1
 
-	# convert parameter strings to numbers
-	n = int(n)
-	k = int(k)
-	
-	# Base case
-	if n < 2:
-		return n
-
-	# Recursive case	
-	else:
-		# Recursive Fibonacci sequence calculation
-		return (
-			population(n-1, k) +
-			population(n-2, k) * k
-		)
+    prev2, prev1 = 1, 1
+    for _ in range(3, n + 1):
+        prev2, prev1 = prev1, prev1 + k * prev2
+    return prev1

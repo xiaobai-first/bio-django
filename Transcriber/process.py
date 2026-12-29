@@ -1,11 +1,13 @@
-from __future__ import division
-import numpy as np 
+# transcribe() rewrites a DNA coding strand as RNA by replacing T with U.
 
-
-# transcribe() function replaces 'T' chars with 'U' in input string and returns the result
 
 def transcribe(seq):
-
-    result = seq.replace('T', 'U')
-
-    return result
+    if seq is None:
+        raise ValueError("Enter a DNA sequence.")
+    cleaned = "".join(str(seq).split()).upper()
+    if not cleaned:
+        raise ValueError("Enter a DNA sequence.")
+    invalid = sorted(set(cleaned) - set("ACGT"))
+    if invalid:
+        raise ValueError("Invalid DNA bases: " + ", ".join(invalid))
+    return cleaned.replace("T", "U")

@@ -1,18 +1,14 @@
-# computeGC() function returns GC base pair proportion as a decimal
+# computeGC() returns GC content as a fraction between 0 and 1.
+
 
 def computeGC(seq):
-
-	# Initialize count to 0
-	n = 0
-
-	# Iterate throug the sequence
-	for char in seq:
-		if char == 'G':
-			n += 1
-		elif char == 'C':
-			n += 1
-		else:
-			pass
-
-	# Convert numbers to floats, carry out division, and return result
-	return str(float(n) / float(len(seq)))
+    if seq is None:
+        raise ValueError("Enter a DNA or RNA sequence.")
+    cleaned = "".join(str(seq).split()).upper()
+    if not cleaned:
+        raise ValueError("Enter a DNA or RNA sequence.")
+    invalid = sorted(set(cleaned) - set("ACGTU"))
+    if invalid:
+        raise ValueError("Invalid bases: " + ", ".join(invalid))
+    gc = sum(1 for char in cleaned if char in "GC")
+    return gc / len(cleaned)

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load staticfiles %}
+{% load static %}
 
 {% block content %}
 
@@ -17,6 +17,10 @@
     
     <!--For security-->
     {% csrf_token %}
+    {% if error %}
+    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
     
     <div class="row">
 
@@ -59,8 +63,10 @@
     </div>
     <div class="col-md-9 text-left">
       <p>
-        {% for tuple in result %}
-          Start index: {{tuple.0}}. End index: {{tuple.1}}<br>
+        {% for position in result %}
+          Position {{ position }}<br>
+        {% empty %}
+          {% if posted and not error %}No matches found.{% endif %}
         {% endfor %}
       </p>
     </div>

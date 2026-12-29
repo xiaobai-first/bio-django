@@ -1,60 +1,40 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.models import AnonymousUser, User
-from django.http import HttpResponse
+from django.shortcuts import render
 from django.views.generic import TemplateView
+
 from .forms import HomeForm
+from .process import baseDistribution
 
-# Import process and models
-from .process import *
-from .models import *
-
-
-# Default view for this app
 
 class HomeView(TemplateView):
+    template_name = "BaseDistribution/form.html"
 
-	# template for this view
-	template_name = 'BaseDistribution/form.html'
+    def get(self, request):
+        return render(request, self.template_name, {"form": HomeForm()})
 
-	# Handle HTTP GET requests through this view
-	
-	def get(self, request):
-
-		# Define the form
-		form = HomeForm()
-
-		# Render the page with form included
-		args = {'form': form,}
-		return render(request, self.template_name, args)
-
-	# Handle HTTP POST requests through this view
-
-	def post(self, request):
-
-		# Define the form
-		form = HomeForm(request.POST)
-
-		# Validate input
-		if form.is_valid():
-
-			# Store data from input field
-			posted = form.cleaned_data['post']
-
-			# Calculate results
-			result = baseDistribution(posted)
-			total = sum(result)
-			distribution = []
-			for i in range(0, len(result)):
-				distribution.append(str((result[i] / total)))
-
-			# clear text field
-			form = HomeForm()
-		
-		# Render the page with new args
-		args = {
-			'form': form, 
-			'posted': posted, 
-			'result': result,
-			'distribution': distribution
-		}
-		return render(request, self.template_name, args)
+    def post(self, request):
+        form = HomeForm(request.POST)
+        posted = ""
+        result = []
+        distribution = []
+        error = ""
+        if form.is_valid():
+            posted = form.cleaned_data["post"]
+            try:
+                result = baseDistribution(posted)
+                total = sum(result)
+                distribution = [f"{count / total:.6f}" for count in result]
+            except ValueError as exc:
+                error = str(exc)
+        else:
+            error = "Enter a DNA or RNA sequence."
+        return render(
+            request,
+            self.template_name,
+            {
+                "form": form,
+                "posted": posted,
+                "result": result,
+                "distribution": distribution,
+                "error": error,
+            },
+        )

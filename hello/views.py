@@ -1,29 +1,19 @@
-from django.shortcuts import render
-from django.http import HttpResponse
-from Data.models import *
+from django.contrib.auth import logout
+from django.shortcuts import redirect, render
 
-from .models import Greeting
-
-
-# Handle index requests
 
 def index(request):
+    return render(request, "index.html")
 
-	# render index
-    return render(request, 'index.html')
-
-
-# Handle about request
 
 def about(request):
-	
-	# render about
-	return render(request, 'about.html')
+    return render(request, "about.html")
 
-
-# Handle contact request
 
 def contact(request):
+    return render(request, "contact.html")
 
-	# render contact
-	return render(request, 'contact.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect("index")

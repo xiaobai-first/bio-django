@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <div class="jumbotron text-center">
+    <h1>Log in</h1>
+    <p>Sequence uploads require a signed-in account.</p>
+  </div>
+  <div class="row">
+    <div class="col-md-4"></div>
+    <div class="col-md-4">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Log in</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

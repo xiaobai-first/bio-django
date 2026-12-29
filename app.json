@@ -3,8 +3,22 @@
   "description": "A Django application which hosts numerous sequence manipulation and statistical utilities.",
   "image": "heroku/python",
   "repository": "",
-  "keywords": ["python", "django" ],
-  "addons": [ "heroku-postgresql" ],
+  "keywords": ["python", "django"],
+  "addons": ["heroku-postgresql"],
+  "env": {
+    "DEBUG": {
+      "description": "Set to 1 only for local debugging. Leave unset in production.",
+      "value": "0"
+    },
+    "SECRET_KEY": {
+      "description": "Django secret key. Generate a unique value for each deployment.",
+      "generator": "secret"
+    },
+    "ALLOWED_HOSTS": {
+      "description": "Comma-separated hostnames this app may serve.",
+      "value": "localhost,127.0.0.1"
+    }
+  },
   "environments": {
     "test": {
       "scripts": {

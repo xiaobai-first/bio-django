@@ -1,31 +1,13 @@
-from __future__ import division
-import numpy as np
-import re as re
+# hammingDistance() returns the number of positions at which two equal-length strings differ.
 
-
-# hammingDistance() returns the hamming distance between two input strings
 
 def hammingDistance(seqA, seqB):
-
-	# Initialize result to 0
-	hamming = 0
-
-	# find all one character strings in sequences A and B
-	charsA, charsB = re.findall('.', seqA), re.findall('.', seqB)
-
-	# Store length of shorter sequence
-	checkLen = min(len(charsA), len(charsB))
-
-	# Iterate from 0 to checkLen
-	for i in range (0, checkLen):
-
-		# If characters at index in sequences A and B are equal
-		if charsA[i] != charsB[i]:
-			hamming += 1
-
-	# If one string is longer than checkLen, these statements will increase result by the disparity
-	hamming += (len(charsA) - checkLen)
-	hamming += (len(charsB) - checkLen)
-
-	# return the hamming distance
-	return hamming
+    if seqA is None or seqB is None:
+        raise ValueError("Enter two sequences of equal length.")
+    a = "".join(str(seqA).split()).upper()
+    b = "".join(str(seqB).split()).upper()
+    if not a or not b:
+        raise ValueError("Enter two sequences of equal length.")
+    if len(a) != len(b):
+        raise ValueError("Hamming distance requires two sequences of equal length.")
+    return sum(1 for left, right in zip(a, b) if left != right)

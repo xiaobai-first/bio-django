@@ -1,44 +1,30 @@
 from django import forms
-from .models import *
 
+from .models import DNASeq, PeptideSeq, RNASeq
 
-# Form for DNA sequence upload
 
 class DNAForm(forms.ModelForm):
+    name = forms.CharField(max_length=500)
+    sequence = forms.CharField(max_length=2000)
 
-    # Text fields for name and sequence input
-    name = forms.CharField()
-    sequence = forms.CharField()
-
-    # Set metadata for this form so that it can update models
     class Meta:
         model = DNASeq
-        fields = ('name', 'sequence',)
+        fields = ("name", "sequence")
 
-
-# Form for RNA sequence upload
 
 class RNAForm(forms.ModelForm):
+    name = forms.CharField(max_length=500)
+    sequence = forms.CharField(max_length=2000)
 
-    # Text fields for name and sequence input
-    name = forms.CharField()
-    sequence = forms.CharField()
-
-    # Set metadata for this form so that it can update models
     class Meta:
         model = RNASeq
-        fields = ('name', 'sequence',)
+        fields = ("name", "sequence")
 
-
-# Form for peptide sequence upload
 
 class PeptideForm(forms.ModelForm):
+    name = forms.CharField(max_length=500)
+    sequence = forms.CharField(max_length=2000)
 
-    # Text fields for name and sequence input
-    name = forms.CharField()
-    sequence = forms.CharField()
-
-    # Set metadata for this form so that it can update models
     class Meta:
         model = PeptideSeq
-        fields = ('name', 'sequence',)
+        fields = ("name", "sequence")

@@ -1,18 +1,30 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
+from .process import computeGC
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+class ComputeGCProcessTests(TestCase):
+    def test_half(self):
+        self.assertEqual(computeGC("ATGC"), 0.5)
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+    def test_lowercase(self):
+        self.assertEqual(computeGC("ggcc"), 1.0)
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            computeGC("")
+
+    def test_invalid_raises(self):
+        with self.assertRaises(ValueError):
+            computeGC("ATGC!")
+
+
+class ComputeGCViewTests(TestCase):
+    def test_get(self):
+        response = self.client.get(reverse("computegc"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_post_invalid_does_not_500(self):
+        response = self.client.post(reverse("computegc"), {"post": ""})
         self.assertEqual(response.status_code, 200)

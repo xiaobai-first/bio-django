@@ -1,18 +1,37 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
+from .process import hammingDistance
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+class HammingProcessTests(TestCase):
+    def test_rosalind_sample(self):
+        self.assertEqual(
+            hammingDistance("GAGCCTACTAACGGGAT", "CATCGTAATGACGGCCT"),
+            7,
+        )
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+    def test_lowercase(self):
+        self.assertEqual(hammingDistance("aaaa", "aaat"), 1)
+
+    def test_unequal_length_raises(self):
+        with self.assertRaises(ValueError):
+            hammingDistance("AAA", "AA")
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            hammingDistance("", "AA")
+
+
+class HammingViewTests(TestCase):
+    def test_get(self):
+        response = self.client.get(reverse("hammingdistance"))
         self.assertEqual(response.status_code, 200)
+
+    def test_post_unequal_does_not_500(self):
+        response = self.client.post(
+            reverse("hammingdistance"),
+            {"post": "AAA", "against": "AA"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "equal length")
