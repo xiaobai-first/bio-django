@@ -1,18 +1,63 @@
 # Bioinformatics on Django
 
-## Running Locally
+A Django application with sequence manipulation and statistics tools: reverse complement, GC content, consensus, base distribution, transcription, translation, Hamming distance, parametric Fibonacci, motif search, and dominant-phenotype probability. Stored sequences can be listed publicly; uploads require a signed-in user.
 
+## Requirements
 
-[clone]
+- Python 3.12 or newer
+- pip
 
-$ pipenv install
+The app uses Django 5.2 LTS. SQLite is the default database. Set `DATABASE_URL` to use PostgreSQL.
 
-$ createdb python_getting_started
+## Local setup
 
-$ python manage.py migrate
-$ python manage.py collectstatic
+```bash
+git clone https://github.com/xiaobai-first/bio-django.git
+cd bio-django
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
 
-$ heroku local
+Edit `.env` and set `SECRET_KEY` to a long random value. For local development you can leave `DEBUG=1`.
 
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-Your app should now be running on [localhost:5000](http://localhost:5000/).
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+
+`DEBUG` is off unless the environment sets it. `SECRET_KEY` must come from the environment. `ALLOWED_HOSTS` is a comma-separated list and defaults to `localhost,127.0.0.1`. Do not commit `.env`.
+
+## Tests
+
+```bash
+python manage.py test
+```
+
+The suite covers each tool's `process.py` functions and the main pages, including invalid input.
+
+## Production notes
+
+- Set `DEBUG=0` (or leave it unset), a unique `SECRET_KEY`, and the real hostnames in `ALLOWED_HOSTS`.
+- Run `python manage.py collectstatic --noinput` and `python manage.py migrate`.
+- `Procfile` starts gunicorn. Heroku also needs `runtime.txt` (Python 3.12) and the Postgres addon if you use `DATABASE_URL`.
+
+## Tools
+
+| Path | Tool |
+|---|---|
+| `/reversecomplement` | Reverse complement |
+| `/computegc` | GC content |
+| `/consensussequence` | Consensus sequence |
+| `/basedistribution` | Base distribution |
+| `/transcriber` | DNA to RNA transcription |
+| `/translator` | Coding sequence translation |
+| `/hammingdistance` | Hamming distance |
+| `/paramfibo` | Parametric Fibonacci |
+| `/parsemotif` | Motif search |
+| `/probabilitydom` | Dominant phenotype probability |
+| `/db` | Sequence listing |

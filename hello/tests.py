@@ -1,18 +1,17 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
+class HomePageTests(TestCase):
+    def test_index_ok(self):
+        response = self.client.get(reverse("index"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Bioinformatics Toolbelt")
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+    def test_about_ok(self):
+        response = self.client.get(reverse("about"))
+        self.assertEqual(response.status_code, 200)
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+    def test_contact_ok(self):
+        response = self.client.get(reverse("contact"))
         self.assertEqual(response.status_code, 200)

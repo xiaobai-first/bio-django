@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load staticfiles %}
+{% load static %}
 
 {% block content %}
 <div class="container">
@@ -15,8 +15,10 @@
       <p>
         {{ sequence.sequence }}
       </p>
+  {% empty %}
+      <p>No DNA sequences stored yet.</p>
   {% endfor %}
-  <p><a href="dnaupload">Upload a DNA sequence</a></p>
+  <p><a href="/dnaupload">Upload a DNA sequence</a></p>
 
   <h1>RNA</h1>
   {% for sequence in RNASeqs %}
@@ -26,8 +28,10 @@
     <p>
       {{ sequence.sequence }}
     </p>
+  {% empty %}
+      <p>No RNA sequences stored yet.</p>
   {% endfor %}
-  <p><a href="rnaupload">Upload an RNA sequence</a></p>
+  <p><a href="/rnaupload">Upload an RNA sequence</a></p>
 
   <h1>Peptide</h1>
   {% for sequence in PeptideSeqs %}
@@ -37,8 +41,10 @@
     <p>
       {{ sequence.sequence }}
     </p>
+  {% empty %}
+      <p>No peptide sequences stored yet.</p>
   {% endfor %}
-  <p><a href="peptideupload">Upload a peptide sequence</a></p>
+  <p><a href="/peptideupload">Upload a peptide sequence</a></p>
 
   </div>
 

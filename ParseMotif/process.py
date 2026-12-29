@@ -1,22 +1,20 @@
-from __future__ import division
-import numpy as np
-import re as re
+# parseMotif() returns 1-based start positions of overlapping literal motif matches.
 
-
-# parseMotif() function parses sequence and returns indices of occurrence for 
-# 	input motif 
 
 def parseMotif(motif, seq):
+    if motif is None or seq is None:
+        raise ValueError("Enter a motif and a sequence to search.")
+    needle = "".join(str(motif).split()).upper()
+    haystack = "".join(str(seq).split()).upper()
+    if not needle or not haystack:
+        raise ValueError("Enter a motif and a sequence to search.")
 
-	# Stringify inputs from DOM HTML input
-	motif, seq = str(motif), str(seq)
-
-	# Initialize result to an empty list
-	result = []
-
-	# Iterate through each frame among those where motif occurss
-	for frame in re.finditer(motif, seq):
-		# Append the indices of occurrence to result
-		result.append([frame.start(), frame.end()])
-
-	return result
+    positions = []
+    start = 0
+    while True:
+        index = haystack.find(needle, start)
+        if index < 0:
+            break
+        positions.append(index + 1)
+        start = index + 1
+    return positions

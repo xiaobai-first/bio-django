@@ -1,5 +1,13 @@
-venv
+venv/
+.venv/
+.venv
+__pycache__/
 *.pyc
-staticfiles
+*.pyo
+staticfiles/
 .env
 db.sqlite3
+*.sqlite3
+.Python
+Pipfile~
+*~

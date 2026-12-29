@@ -1,18 +1,36 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
+from .process import parseMotif
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+class ParseMotifProcessTests(TestCase):
+    def test_rosalind_overlapping_one_based(self):
+        self.assertEqual(
+            parseMotif("ATAT", "GATATATGCATATACTT"),
+            [2, 4, 10],
+        )
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+    def test_literal_not_regex(self):
+        self.assertEqual(parseMotif(".", "ATGC"), [])
+        self.assertEqual(parseMotif("A.G", "A.G"), [1])
+
+    def test_lowercase(self):
+        self.assertEqual(parseMotif("atat", "gatatatgcatatactt"), [2, 4, 10])
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            parseMotif("", "ATGC")
+
+
+class ParseMotifViewTests(TestCase):
+    def test_get(self):
+        response = self.client.get(reverse("parsemotif"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_post_regex_metacharacters_are_literal(self):
+        response = self.client.post(
+            reverse("parsemotif"),
+            {"post": "(", "against": "ATGC"},
+        )
         self.assertEqual(response.status_code, 200)

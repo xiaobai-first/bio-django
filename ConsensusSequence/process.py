@@ -1,66 +1,40 @@
-from __future__ import division
-import numpy as np
+# consensusSequence() returns the consensus of comma-separated sequences.
 
 
-# keywithmaxval() returns the key in a dict with the highest corresponding value
+BASES = ("A", "C", "G", "T", "U")
 
-def keywithmaxval(d):
-
-    # Store keys and values in ORDERED lists
-    v = list(d.values())
-    k = list(d.keys())
-
-    # Return the key whos corresponding value is highest
-    return k[v.index(max(v))]
-
-
-# consensusSequence() returns the consensus sequence over two sequence strings
 
 def consensusSequence(inputSeqs):
+    if inputSeqs is None or not str(inputSeqs).strip():
+        raise ValueError("Enter two or more comma-separated sequences of equal length.")
 
-    # Iterate through sequence, capitalize and split on commas
-    for char in inputSeqs:
-        if char != ',':
-            char = char.upper()
-    seqs = inputSeqs.split(',')
+    seqs = []
+    for part in str(inputSeqs).split(","):
+        cleaned = "".join(part.split()).upper()
+        if cleaned:
+            seqs.append(cleaned)
 
-    # Measure length of first sequence
+    if len(seqs) < 2:
+        raise ValueError("Enter two or more comma-separated sequences of equal length.")
+
     length = len(seqs[0])
+    if length == 0 or any(len(seq) != length for seq in seqs):
+        raise ValueError("All sequences must have the same length.")
 
-    # Store sequences in a numpy array
-    array = np.array(seqs)
+    allowed = set(BASES)
+    for seq in seqs:
+        invalid = sorted(set(seq) - allowed)
+        if invalid:
+            raise ValueError("Invalid bases: " + ", ".join(invalid))
 
-    # Initialize consensus to an empty list
     consensus = []
-
-    # Iterate from from 0 to length
-    for i in range(0, length):
-        a, t, c, g = 0, 0, 0, 0
-
-        # Iterate over all lists in array, tallying sequence data
-        for vector in array:
-            if vector[i] == None:
-                pass
-            elif vector[i] == 'A':
-                a += 1
-            elif vector[i] == 'T':
-                t += 1
-            elif vector[i] == 'C':
-                c += 1
-            else:
-                g += 1
-
-        # Define a local dict structure to store key:values for each index
-        x = {
-            'A': a, 'T': t,
-            'C': c, 'G': g
-        }
-
-        # Consensus value is the key with max value in local dict
-        consensus.append(keywithmaxval(x))
-
-    # Convert consensus list into a consensus string
-    consensus = ''.join(consensus)
-
-    # Return consensus string
-    return consensus
+    for i in range(length):
+        counts = {base: 0 for base in BASES}
+        for seq in seqs:
+            counts[seq[i]] += 1
+        best = BASES[0]
+        for base in BASES[1:]:
+            if counts[base] > counts[best]:
+                best = base
+        consensus.append(best)
+    return "".join(consensus)

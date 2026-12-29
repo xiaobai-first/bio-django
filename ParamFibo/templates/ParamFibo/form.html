@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load staticfiles %}
+{% load static %}
 
 {% block content %}
 
@@ -17,6 +17,10 @@
 
     <!--Token for security-->
     {% csrf_token %}
+    {% if error %}
+    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
 
     <!--Generations input-->
     <div class="row">

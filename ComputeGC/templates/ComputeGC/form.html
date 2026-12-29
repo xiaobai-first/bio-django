@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load staticfiles %}
+{% load static %}
 
 {% block content %}
 
@@ -17,6 +17,10 @@
   <form method="POST">
     <!--Input validation token for security-->
     {% csrf_token %}
+    {% if error %}
+    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
     <div class="row">
       <div class="col-md-1"></div>
       <div class="col-md-2 text-right">

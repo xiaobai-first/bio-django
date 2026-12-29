@@ -1,18 +1,42 @@
-from django.contrib.auth.models import AnonymousUser, User
-from django.test import TestCase, RequestFactory
+from django.test import TestCase
+from django.urls import reverse
 
-from .views import index
+from .process import consensusSequence
 
-class SimpleTest(TestCase):
-    def setUp(self):
-        # Every test needs access to the request factory.
-        self.factory = RequestFactory()
 
-    def test_details(self):
-        # Create an instance of a GET request.
-        request = self.factory.get('/')
-        request.user = AnonymousUser()
+ROSALIND = (
+    "ATCCAGCT,GGGCAACT,ATGGATCT,AAGCAACC,TTGGAACT,ATGCCATT,ATGGCACT"
+)
 
-        # Test my_view() as if it were deployed at /customer/details
-        response = index(request)
+
+class ConsensusProcessTests(TestCase):
+    def test_rosalind_sample(self):
+        self.assertEqual(consensusSequence(ROSALIND), "ATGCAACT")
+
+    def test_lowercase(self):
+        self.assertEqual(consensusSequence("atcc,atcc,atcc"), "ATCC")
+
+    def test_unknown_base_raises(self):
+        with self.assertRaises(ValueError):
+            consensusSequence("ATCN,ATCN")
+
+    def test_unequal_length_raises(self):
+        with self.assertRaises(ValueError):
+            consensusSequence("ATCC,AT")
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            consensusSequence("  ")
+
+
+class ConsensusViewTests(TestCase):
+    def test_get(self):
+        response = self.client.get(reverse("consensussequence"))
         self.assertEqual(response.status_code, 200)
+
+    def test_post_lowercase(self):
+        response = self.client.post(
+            reverse("consensussequence"), {"post": "atcc,atcc"}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "ATCC")

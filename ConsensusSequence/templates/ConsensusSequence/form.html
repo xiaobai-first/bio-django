@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load staticfiles %}
+{% load static %}
 
 {% block content %}
 
@@ -16,13 +16,17 @@
   <form method="POST">
     <!--Validate input-->
     {% csrf_token %}
+    {% if error %}
+    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
     <div class="row">
       <div class="col-md-3 text-right">
         <!--Input-->
         <p><label for="id_post">Check Sequences:<br>(Comma Separated)</label></p>
       </div>
       <div class="col-md-9 text-left">
-        <p><textarea rows=7 cols=80 name="post" required id="id_post"></textarea>{{post}}</p>
+        <p><textarea rows=7 cols=80 name="post" required id="id_post">{{ posted }}</textarea></p>
       </div>
     </div>
 
