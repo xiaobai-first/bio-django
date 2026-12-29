@@ -68,6 +68,8 @@ INSTALLED_APPS = [
     "ParamFibo",
     "ParseMotif",
     "ProbabilityDom",
+    "FastqSummary",
+    "FastqFilter",
 ]
 
 

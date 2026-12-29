@@ -1,6 +1,6 @@
 # Bioinformatics on Django
 
-A Django application with sequence manipulation and statistics tools: reverse complement, GC content, consensus, base distribution, transcription, translation, Hamming distance, parametric Fibonacci, motif search, and dominant-phenotype probability. Stored sequences can be listed publicly; uploads require a signed-in user.
+A Django application with sequence manipulation and statistics tools: reverse complement, GC content, consensus, base distribution, transcription, translation, Hamming distance, parametric Fibonacci, motif search, dominant-phenotype probability, FASTQ summary, and FASTQ filtering. Stored sequences can be listed publicly; uploads require a signed-in user.
 
 ## Requirements
 
@@ -60,4 +60,6 @@ The suite covers each tool's `process.py` functions and the main pages, includin
 | `/paramfibo` | Parametric Fibonacci |
 | `/parsemotif` | Motif search |
 | `/probabilitydom` | Dominant phenotype probability |
+| `/fastqsummary` | FASTQ summary |
+| `/fastqfilter` | FASTQ filter |
 | `/db` | Sequence listing |

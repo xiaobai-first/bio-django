@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="jumbotron text-center">
+  <div class="container">
+      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
+    <h1>FASTQ Summary</h1>
+    <p>Paste or upload FASTQ reads to report count, length, and mean quality.</p>
+  </div>
+</div>
+<div class="container text-center"><br><br>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if error %}
+    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <div class="row">
+      <div class="col-md-3 text-right">
+        <p><label for="id_post">FASTQ text:</label></p>
+      </div>
+      <div class="col-md-9 text-left">
+        <p><textarea rows=10 cols=80 name="post" id="id_post">{{ posted }}</textarea></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 text-right">
+        <p><label for="id_fastq_file">Or upload FASTQ:</label></p>
+      </div>
+      <div class="col-md-9 text-left">
+        <p><input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-9 text-right">
+        <button type="submit">Submit</button><br><br>
+      </div>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="row">
+    <div class="col-md-3 text-right">
+      <p><label>Summary:</label></p>
+    </div>
+    <div class="col-md-9 text-left">
+      <p>Read count: {{ result.read_count }}</p>
+      <p>Total bases: {{ result.total_bases }}</p>
+      <p>Min read length: {{ result.min_length }}</p>
+      <p>Max read length: {{ result.max_length }}</p>
+      <p>Mean read length: {{ result.mean_length|floatformat:2 }}</p>
+      <p>Median read length: {{ result.median_length|floatformat:2 }}</p>
+      <p>Mean quality: {{ result.mean_quality|floatformat:2 }}</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

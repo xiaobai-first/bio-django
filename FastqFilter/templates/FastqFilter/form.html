@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="jumbotron text-center">
+  <div class="container">
+      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
+    <h1>FASTQ Filter</h1>
+    <p>Keep reads at or above a minimum length and a minimum mean Phred quality.</p>
+  </div>
+</div>
+<div class="container text-center"><br><br>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if error %}
+    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <div class="row">
+      <div class="col-md-3 text-right">
+        <p><label for="id_post">FASTQ text:</label></p>
+      </div>
+      <div class="col-md-9 text-left">
+        <p><textarea rows=10 cols=80 name="post" id="id_post">{{ posted }}</textarea></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 text-right">
+        <p><label for="id_fastq_file">Or upload FASTQ:</label></p>
+      </div>
+      <div class="col-md-9 text-left">
+        <p><input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 text-right">
+        <p><label for="id_min_length">Minimum length:</label></p>
+      </div>
+      <div class="col-md-9 text-left">
+        <p><input type="text" name="min_length" required id="id_min_length" value="{{ min_length }}"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 text-right">
+        <p><label for="id_min_quality">Minimum mean quality:</label></p>
+      </div>
+      <div class="col-md-9 text-left">
+        <p><input type="text" name="min_quality" required id="id_min_quality" value="{{ min_quality }}"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-9 text-right">
+        <button type="submit">Submit</button><br><br>
+      </div>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="row">
+    <div class="col-md-3 text-right">
+      <p><label>Reads passed:</label></p>
+    </div>
+    <div class="col-md-9 text-left">
+      <p>{{ result.passed_count }} of {{ result.input_count }}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 text-right">
+      <p><label>Filtered FASTQ:</label></p>
+    </div>
+    <div class="col-md-9 text-left">
+      <p><textarea rows=10 cols=80 id="output">{{ result.fastq }}</textarea></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-9 text-right">
+      <button onclick="clickCopy()">Copy</button><br><br>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
