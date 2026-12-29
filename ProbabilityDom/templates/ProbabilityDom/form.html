@@ -2,85 +2,42 @@
 {% load static %}
 
 {% block content %}
-
-<!--Jumbotron header for this page-->
-<div class="jumbotron text-center">
-  <div class="container">
-      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-    <h1>Probability of Dominant Phenotype</h1>
-    <h4>
-      This app takes three positive integers k, m, and n as input, representing a population of k + m + n 
-      organisms. k individuals are homozygous dominant for a factor, m are heterozygous, and n are homozygous 
-      recessive. This app returns the probability that a randomly selected mating pair will produce an 
-      individual with a dominant phenotype.
-    </h4>
-  </div>
-</div>
-
-<div class="container text-center"><br><br>
-
-  <!--UI form for this app-->
-  <form method="POST">
-    
-    <!--Security token-->
-    {% csrf_token %}
-    {% if error %}
-    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
-    {% endif %}
-
-
-    <!--Input-->
-    <div class="row">
-      <div class="col-md-4 text-right">
-        <p><label for="id_post">k:</label><br>
-        </p>
-      </div>
-      <div class="col-md-8 text-left">
-        <p><input type="text" name="k" required id="id_k" value="{{k}}"></input></p>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-md-4 text-right">
-        <p><label for="id_post">m:</label><br>
-        </p>
-      </div>
-      <div class="col-md-8 text-left">
-        <p><input type="text" name="m" required id="id_m" value="{{m}}"></input></p>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-md-4 text-right">
-        <p><label for="id_post">n:</label><br>
-        </p>
-      </div>
-      <div class="col-md-8 text-left">
-        <p><input type="text" name="n" required id="id_n" value="{{n}}"></input></p>
-      </div>
-    </div>
-
-    <div class="row">
-      <!--Submit-->
-      <div class="col-md-5 text-right">
-        <button type="submit">Submit</button><br><br>
-      </div>
-    </div>
-
-  </form>
-
-  <!--Output-->
-  <div class="row">
-    <div class="col-md-4 text-right">
-      <!--Jinja-formatted output label-->
-      <p><label>Result:</label></p>
-    </div>
-    <div class="col-md-8 text-left">
-      <p>{{result}}</p>
-
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>Probability of Dominant Phenotype</h1>
+      <p>k, m, and n are homozygous dominant, heterozygous, and homozygous recessive counts. The result is the probability that a random mating pair produces a dominant phenotype.</p>
     </div>
   </div>
-</div>
 
+  <div class="tool-card">
+    <form method="POST" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_k">k</label>
+        <input type="text" name="k" required id="id_k" value="{{ k }}">
+      </div>
+      <div class="field">
+        <label for="id_m">m</label>
+        <input type="text" name="m" required id="id_m" value="{{ m }}">
+      </div>
+      <div class="field">
+        <label for="id_n">n</label>
+        <input type="text" name="n" required id="id_n" value="{{ n }}">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
 
+  <div class="result-card">
+    <h2>Result</h2>
+    <p class="mono">{{ result }}</p>
+  </div>
+</section>
 {% endblock %}

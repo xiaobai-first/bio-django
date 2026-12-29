@@ -2,59 +2,37 @@
 {% load static %}
 
 {% block content %}
-
-<!--Jumbotron header for this page-->
-<div class="jumbotron text-center">
-  <div class="container">
-      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-    <h1>Compute Consensus Sequence</h1>
-  </div>
-</div>
-<div class="container text-center"><br><br>
-
-  <!--UI form for this page-->
-  <form method="POST">
-    <!--Validate input-->
-    {% csrf_token %}
-    {% if error %}
-    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
-    {% endif %}
-
-    <div class="row">
-      <div class="col-md-3 text-right">
-        <!--Input-->
-        <p><label for="id_post">Check Sequences:<br>(Comma Separated)</label></p>
-      </div>
-      <div class="col-md-9 text-left">
-        <p><textarea rows=7 cols=80 name="post" required id="id_post">{{ posted }}</textarea></p>
-      </div>
-    </div>
-
-    <!--Submit-->
-    <div class="row">
-      <div class="col-md-9 text-right">
-        <button type="submit">Submit</button><br><br>
-      </div>
-    </div>
-
-  </form>
-
-  <!--Output-->
-  <div class="row">
-    <div class="col-md-3 text-right">
-      <p><strong>Consensus:</strong></p>
-    </div>
-    <div class="col-md-9 text-left">
-      <p><textarea rows=5 cols=80 id="output">{{result}}</textarea></p>
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>Compute Consensus Sequence</h1>
+      <p>Enter equal-length sequences separated by commas.</p>
     </div>
   </div>
 
-  <!--Button with clickCopy() onclick functionality to copy result to clipboard-->
-  <div class="row">
-    <div class="col-md-9 text-right">
-      <button onclick="clickCopy()">Copy</button>
-    </div>
+  <div class="tool-card">
+    <form method="POST" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">Sequences</label>
+        <textarea rows="7" name="post" required id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
   </div>
 
-</div>
+  <div class="result-card">
+    <h2>Consensus</h2>
+    <textarea rows="4" id="output">{{ result }}</textarea>
+    <div class="result-actions">
+      <button type="button" class="button-secondary" onclick="clickCopy()">Copy</button>
+    </div>
+  </div>
+</section>
 {% endblock %}

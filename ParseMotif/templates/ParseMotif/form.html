@@ -2,76 +2,44 @@
 {% load static %}
 
 {% block content %}
-
-<!--Jumbotron header for this page-->
-<div class="jumbotron text-center">
-  <div class="container">
-      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-    <h1>Parse Sequence for Motif</h1>
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>Parse Sequence for Motif</h1>
+      <p>Find the start positions of a motif in a longer sequence.</p>
+    </div>
   </div>
-</div>
-<div class="container text-center"><br><br>
 
-  <!--HomeForm-->
-  <form method="POST">
-    
-    <!--For security-->
-    {% csrf_token %}
-    {% if error %}
-    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
-    {% endif %}
-
-    
-    <div class="row">
-
-      <!--Input-->
-      <div class="col-md-3 text-right">
-        <p><label for="id_post">Motif Sequence:</label><br>
-        </p>
+  <div class="tool-card">
+    <form method="POST" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">Motif sequence</label>
+        <textarea rows="3" name="post" required id="id_post">{{ posted }}</textarea>
       </div>
-      <div class="col-md-9 text-left">
-        <p><textarea rows=3 cols=80 name="post" required id="id_post">{{posted}}</textarea></p>
+      <div class="field">
+        <label for="id_against">Search sequence</label>
+        <textarea rows="3" name="against" required id="id_against">{{ against }}</textarea>
       </div>
-    </div>
-
-    <div class="row">
-      <div class="col-md-3 text-right">
-        <p><label for="id_against">Search Sequence:</label><br>
-        </p>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
       </div>
-      <div class="col-md-9 text-left">
-        <p><textarea rows=3 cols=80 name="against" required id="id_against">{{against}}</textarea></p>
-      </div>
-    </div>
-
-    <div class="row">
-
-      <!--Submit-->
-      <div class="col-md-9 text-right">
-        <button type="submit">Submit</button><br><br>
-      </div>
-
-    </div>
-
-  </form>
-
-  <div class="row">
-
-    <!--Output-->
-    <div class="col-md-3 text-right">
-      <p><label>Search Result:</label></p>
-    </div>
-    <div class="col-md-9 text-left">
-      <p>
-        {% for position in result %}
-          Position {{ position }}<br>
-        {% empty %}
-          {% if posted and not error %}No matches found.{% endif %}
-        {% endfor %}
-      </p>
-    </div>
-    
+    </form>
   </div>
-</div>
 
+  <div class="result-card">
+    <h2>Search result</h2>
+    <p>
+      {% for position in result %}
+        Position {{ position }}<br>
+      {% empty %}
+        {% if posted and not error %}No matches found.{% endif %}
+      {% endfor %}
+    </p>
+  </div>
+</section>
 {% endblock %}

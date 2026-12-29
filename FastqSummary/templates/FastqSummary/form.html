@@ -2,63 +2,48 @@
 {% load static %}
 
 {% block content %}
-
-<div class="jumbotron text-center">
-  <div class="container">
-      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-    <h1>FASTQ Summary</h1>
-    <p>Paste or upload FASTQ reads to report count, length, and mean quality.</p>
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>FASTQ Summary</h1>
+      <p>Paste or upload FASTQ reads to report count, length, and mean quality.</p>
+    </div>
   </div>
-</div>
-<div class="container text-center"><br><br>
 
-  <form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    {% if error %}
-    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
-    {% endif %}
-
-    <div class="row">
-      <div class="col-md-3 text-right">
-        <p><label for="id_post">FASTQ text:</label></p>
+  <div class="tool-card">
+    <form method="POST" enctype="multipart/form-data" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">FASTQ text</label>
+        <textarea rows="10" name="post" id="id_post">{{ posted }}</textarea>
       </div>
-      <div class="col-md-9 text-left">
-        <p><textarea rows=10 cols=80 name="post" id="id_post">{{ posted }}</textarea></p>
+      <div class="field">
+        <label for="id_fastq_file">Or upload FASTQ</label>
+        <input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt">
       </div>
-    </div>
-
-    <div class="row">
-      <div class="col-md-3 text-right">
-        <p><label for="id_fastq_file">Or upload FASTQ:</label></p>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
       </div>
-      <div class="col-md-9 text-left">
-        <p><input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt"></p>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-md-9 text-right">
-        <button type="submit">Submit</button><br><br>
-      </div>
-    </div>
-  </form>
+    </form>
+  </div>
 
   {% if result %}
-  <div class="row">
-    <div class="col-md-3 text-right">
-      <p><label>Summary:</label></p>
-    </div>
-    <div class="col-md-9 text-left">
-      <p>Read count: {{ result.read_count }}</p>
-      <p>Total bases: {{ result.total_bases }}</p>
-      <p>Min read length: {{ result.min_length }}</p>
-      <p>Max read length: {{ result.max_length }}</p>
-      <p>Mean read length: {{ result.mean_length|floatformat:2 }}</p>
-      <p>Median read length: {{ result.median_length|floatformat:2 }}</p>
-      <p>Mean quality: {{ result.mean_quality|floatformat:2 }}</p>
+  <div class="result-card">
+    <h2>Summary</h2>
+    <div class="result-list">
+      <div>Read count: {{ result.read_count }}</div>
+      <div>Total bases: {{ result.total_bases }}</div>
+      <div>Min read length: {{ result.min_length }}</div>
+      <div>Max read length: {{ result.max_length }}</div>
+      <div>Mean read length: {{ result.mean_length|floatformat:2 }}</div>
+      <div>Median read length: {{ result.median_length|floatformat:2 }}</div>
+      <div>Mean quality: {{ result.mean_quality|floatformat:2 }}</div>
     </div>
   </div>
   {% endif %}
-</div>
-
+</section>
 {% endblock %}

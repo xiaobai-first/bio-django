@@ -1,73 +1,465 @@
-/************************************************************
-  Title: CSS Theme for Bioinformatics on Django site
-  Author: Sean Hinds
-  Date: 12/17/17
-************************************************************/
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #1b2a2f;
+  --muted: #5b6b70;
+  --line: #d7e1de;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #d9f3ef;
+  --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --shadow: 0 10px 30px rgba(27, 42, 47, 0.08);
+  --radius: 16px;
+  --max: 920px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+img {
+  max-width: 100%;
+}
+
+.site-header {
+  background: #102226;
+  color: #f4f7f6;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header-inner,
+.site-footer-inner,
+.page,
+.tool-page,
+.home-hero,
+.home-body {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #f4f7f6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: #f4f7f6;
+  border: 1px solid rgba(244, 247, 246, 0.35);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a,
+.nav-apps summary {
+  color: #d7ece8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-nav a:hover,
+.nav-apps summary:hover {
+  color: #ffffff;
+}
+
+.nav-auth {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+}
+
+.nav-apps {
+  position: relative;
+}
+
+.nav-apps summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-apps summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-apps-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  min-width: 260px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 0.5rem;
+  display: grid;
+  z-index: 30;
+}
+
+.nav-apps-menu a {
+  color: var(--ink);
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+}
+
+.nav-apps-menu a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.site-main {
+  flex: 1;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.page,
+.tool-page {
+  max-width: var(--max);
+}
+
+.page-hero,
+.tool-hero,
+.home-hero {
+  background: linear-gradient(160deg, #12343a 0%, #0f766e 100%);
+  color: #f4fffc;
+  border-radius: var(--radius);
+  padding: 2.2rem 1.6rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.page-hero h1,
+.tool-hero h1,
+.home-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.page-hero p,
+.tool-hero p,
+.home-hero p {
+  margin: 0;
+  color: #d7ece8;
+  max-width: 42rem;
+}
+
+.tool-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.tool-hero img,
+.home-hero img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.home-hero img {
+  width: 96px;
+  height: 96px;
+}
+
+.card,
+.tool-card,
+.sequence-card,
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.3rem;
+}
+
+.home-body,
+.page-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.tool-grid a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.tool-grid a:hover {
+  border-color: var(--accent);
+}
+
+.tool-grid strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tool-grid span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tool-form,
+.stack-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label,
+.tool-form label,
+.stack-form label {
+  font-weight: 600;
+}
+
+input:not([type]),
+input[type="text"],
+input[type="password"],
+input[type="file"],
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
 
 textarea {
-  overflow: hidden;
+  min-height: 8rem;
+  resize: vertical;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.95rem;
+  overflow: auto;
+  word-break: break-all;
 }
 
-td, th {
-  padding-left: 36px;
+.form-actions,
+.result-actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
 }
 
-p {
-  /* Cause sequence text to wrap without newline characters */
-  word-wrap: break-word;
+button,
+.button {
+  appearance: none;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  cursor: pointer;
 }
 
-.jumbotron {
-    background: #70D0B0;
-    color: #666666;
-    padding-bottom: 80px
-}
-.jumbotron .btn-primary {
-    background: #845ac7;
-    border-color: #845ac7
-}
-.jumbotron .btn-primary:hover {
-    background: #7646c1
-}
-.jumbotron p {
-    color: #666666;
-    max-width: 75%;
-    margin: 1em auto 2em
-}
-.navbar+.jumbotron {
-    margin-top: -20px
-}
-.jumbotron .lang-logo {
-    display: block;
-    background: #b01302;
-    border-radius: 50%;
-    overflow: hidden;
-    width: 100px;
-    height: 100px;
-    margin: auto;
-    border: 2px solid white
-}
-.jumbotron .lang-logo img {
-    max-width: 100%
+button:hover,
+.button:hover {
+  background: var(--accent-dark);
 }
 
-/* I use the .alert class for my page footers on this site */
-.alert {
-    margin-top: 4%;
-    margin-bottom: 0%;
-    height: 300px;
+.button-secondary,
+button.button-secondary {
+  background: #e7eeec;
+  color: var(--ink);
 }
 
-.my-icon {
-  height: 200px;
-  width: 200px;
+.alert,
+.form-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #f3c1bc;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin: 0 0 1rem;
 }
 
-.my-icon-small {
-  height: 40px;
-  width: 40px;
+.result-card {
+  margin-top: 1rem;
 }
 
-.outputBox {
-  background: #CCCC66;
+.result-card h2,
+.sequence-group h2 {
+  margin-top: 0;
+}
+
+.result-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.result-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0;
+}
+
+.sequence-group {
+  margin-bottom: 1.4rem;
+}
+
+.sequence-card {
+  margin-bottom: 0.8rem;
+}
+
+.sequence-card p,
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  word-break: break-all;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-footer {
+  background: #102226;
+  color: #d7ece8;
+  padding: 1.4rem 0;
+}
+
+.site-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: #f4fffc;
+  margin-left: 0.8rem;
+}
+
+.login-card {
+  max-width: 420px;
+}
+
+.login-card p {
+  margin: 0 0 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: 68px;
+    background: #173033;
+    border-radius: 14px;
+    padding: 0.8rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-apps-menu {
+    position: static;
+    margin-top: 0.4rem;
+    box-shadow: none;
+  }
+
+  .tool-hero,
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .result-list div {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
 }

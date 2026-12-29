@@ -2,58 +2,37 @@
 {% load static %}
 
 {% block content %}
-
-<!--Jumbotron header for this page-->
-<div class="jumbotron text-center">
-  <div class="container">
-      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-    <h1>Reverse Complement</h1>
-  </div>
-</div>
-
-<div class="container text-center"><br><br>
-
-  <!--UI field for this form-->
-  <form method="POST">
-
-    <!--Security token-->
-    {% csrf_token %}
-    {% if error %}
-    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
-    {% endif %}
-
-
-    <div class="row">
-
-      <div class="col-md-1"></div>
-      <div class="col-md-2 text-right">
-        <!--Input-->
-        <label for="id_post">Input:</label>
-
-      </div>
-      <div class="col-md-8 text-left">
-        <textarea rows="3" cols="56" name="post" required id="id_post" />{{posted}}</textarea>
-      </div>
-    </div><br>
-
-    <!--Submit-->
-    <button type="submit">Submit</button>
-  
-  </form><br>
-  <div class="row">
-    <div class="col-md-1"></div>
-    <div class="col-md-2 text-right">
-      <!--Output-->
-      <strong>Output:</strong>
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>Reverse Complement</h1>
+      <p>Return the reverse complement of a DNA sequence.</p>
     </div>
-    <div class="col-md-8 text-left">
-      <textarea rows="3" cols="56" id="output">{{text}}</textarea>
-    </div>
-
-  </div><br>
-    <!--clickCopy() functionality-->
-    <button onclick="clickCopy()">Copy</button>
   </div>
 
-</div>
+  <div class="tool-card">
+    <form method="POST" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">Input</label>
+        <textarea rows="4" name="post" required id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="result-card">
+    <h2>Output</h2>
+    <textarea rows="4" id="output">{{ text }}</textarea>
+    <div class="result-actions">
+      <button type="button" class="button-secondary" onclick="clickCopy()">Copy</button>
+    </div>
+  </div>
+</section>
 {% endblock %}
