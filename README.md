@@ -30,7 +30,7 @@ python manage.py runserver
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Use the Theme control in the header to choose Teal, Paper, Slate, or Clay, and to set a custom accent color. The choice is saved in the browser.
 
-`DEBUG` is off unless the environment sets it. `SECRET_KEY` must come from the environment. `ALLOWED_HOSTS` is a comma-separated list and defaults to `localhost,127.0.0.1`. Published hosts under `.apps.grok.bot` are also allowed. Do not commit `.env`.
+`DEBUG` is off unless the environment sets it. `SECRET_KEY` must come from the environment. `ALLOWED_HOSTS` is a comma-separated list and defaults to `localhost,127.0.0.1`. Published hosts under `.apps.grok.bot` and the hosting provider suffix `.vercel.app` are also allowed. Do not commit `.env`.
 
 ## Tests
 
