@@ -64,4 +64,6 @@ The suite covers each tool's `process.py` functions and the main pages, includin
 | `/fastqfilter` | FASTQ filter |
 | `/nanoqc` | NanoQC FASTQ quality control |
 | `/nanoplot` | NanoPlot FASTQ plots and summary |
+
+FASTQ Summary, FASTQ Filter, NanoQC, and NanoPlot accept pasted FASTQ and uploads named `.fastq`, `.fq`, `.txt`, `.fastq.gz`, or `.fq.gz`. Gzip-compressed uploads are decompressed before parsing. A file that is not valid gzip is rejected.
 | `/db` | Sequence listing |

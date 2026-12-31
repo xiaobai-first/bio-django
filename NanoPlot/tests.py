@@ -1,3 +1,5 @@
+import gzip
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
@@ -65,3 +67,15 @@ class NanoPlotViewTests(TestCase):
         response = self.client.post(reverse("nanoplot"), {"post": "bad"})
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Malformed FASTQ")
+
+    def test_gzip_upload(self):
+        upload = SimpleUploadedFile("reads.fq.gz", gzip.compress(SAMPLE.encode("utf-8")))
+        response = self.client.post(reverse("nanoplot"), {"fastq_file": upload})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Number of reads")
+
+    def test_bad_gzip_shows_error(self):
+        upload = SimpleUploadedFile("reads.fastq.gz", b"plain text pretending to be gzip")
+        response = self.client.post(reverse("nanoplot"), {"fastq_file": upload})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "not valid gzip")

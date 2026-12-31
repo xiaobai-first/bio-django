@@ -1,5 +1,7 @@
 # Nanopore FASTQ quality control using nanoQC plus in-app numeric checks.
 
+import gzip
+import io
 import re
 import subprocess
 import sys
@@ -12,13 +14,23 @@ DEFAULT_MIN_QUALITY = 7.0
 MAX_READ_ROWS = 100
 MAX_POSITIONS = 50
 NANOQC_TIMEOUT_SECONDS = 20
+GZIP_MAGIC = b"\x1f\x8b"
 
 
-def decode_fastq_bytes(raw):
+def decode_fastq_bytes(raw, filename=""):
     if raw is None:
         raise ValueError("Upload a FASTQ file or paste FASTQ text.")
     if len(raw) > MAX_FASTQ_CHARS:
         raise ValueError("FASTQ input is too large. Limit is 2 MB.")
+    named_gzip = str(filename or "").lower().endswith(".gz")
+    if raw.startswith(GZIP_MAGIC) or named_gzip:
+        try:
+            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as handle:
+                raw = handle.read(MAX_FASTQ_CHARS + 1)
+        except (OSError, EOFError, gzip.BadGzipFile):
+            raise ValueError("Could not read gzip FASTQ. The file is not valid gzip.")
+        if len(raw) > MAX_FASTQ_CHARS:
+            raise ValueError("FASTQ input is too large. Limit is 2 MB.")
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError:
