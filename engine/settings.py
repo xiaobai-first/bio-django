@@ -59,6 +59,9 @@ ALLOWED_HOSTS = [host.strip() for host in _allowed.split(",") if host.strip()]
 for host in _published_hosts():
     if host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(host)
+# Published apps are served at <slug>.apps.grok.bot. Allow that suffix only.
+if ".apps.grok.bot" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(".apps.grok.bot")
 if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("ALLOWED_HOSTS must list at least one host.")
 if "*" in ALLOWED_HOSTS:
