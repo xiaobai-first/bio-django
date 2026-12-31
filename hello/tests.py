@@ -21,3 +21,4 @@ class HomePageTests(TestCase):
         self.assertContains(response, "/fastqsummary")
         self.assertContains(response, "/fastqfilter")
         self.assertContains(response, "/nanoqc")
+        self.assertContains(response, "/nanoplot")

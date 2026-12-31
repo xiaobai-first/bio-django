@@ -8,6 +8,7 @@ import ConsensusSequence.views
 import Data.views
 import FastqFilter.views
 import FastqSummary.views
+import NanoPlot.views
 import NanoQC.views
 import HammingDistance.views
 import ParamFibo.views
@@ -39,6 +40,7 @@ urlpatterns = [
     path("fastqsummary", FastqSummary.views.HomeView.as_view(), name="fastqsummary"),
     path("fastqfilter", FastqFilter.views.HomeView.as_view(), name="fastqfilter"),
     path("nanoqc", NanoQC.views.HomeView.as_view(), name="nanoqc"),
+    path("nanoplot", NanoPlot.views.HomeView.as_view(), name="nanoplot"),
     path("admin/", admin.site.urls),
     path("dnaupload", Data.views.DNAView.as_view(), name="dnaupload"),
     path("rnaupload", Data.views.RNAView.as_view(), name="rnaupload"),

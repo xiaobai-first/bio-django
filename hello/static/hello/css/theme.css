@@ -139,7 +139,7 @@ img {
   right: 0;
   left: auto;
   min-width: 280px;
-  max-height: min(70vh, 32rem);
+  max-height: min(85vh, 42rem);
   overflow: auto;
   background: #ffffff;
   opacity: 1;
@@ -413,6 +413,16 @@ th, td {
   background: var(--accent);
   border-radius: 999px;
   min-width: 0.4rem;
+}
+
+.nanoplot-figure {
+  display: block;
+  width: 100%;
+  max-width: 920px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
 }
 
 .site-footer {

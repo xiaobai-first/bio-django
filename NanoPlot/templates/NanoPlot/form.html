@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>NanoPlot</h1>
+      <p>Paste or upload nanopore FASTQ reads to run NanoPlot and show its summary statistics and key plots.</p>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <form method="POST" enctype="multipart/form-data" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">FASTQ text</label>
+        <textarea rows="10" name="post" id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="field">
+        <label for="id_fastq_file">Or upload FASTQ</label>
+        <input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  {% if result %}
+  <div class="result-card">
+    <h2>NanoPlot</h2>
+    <p>{{ result.message }}</p>
+  </div>
+
+  <div class="result-card">
+    <h2>Summary statistics</h2>
+    <div class="result-list">
+      {% for row in result.stats %}
+      <div>{{ row.label }}: {{ row.value }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% for plot in result.plots %}
+  <div class="result-card">
+    <h2>{{ plot.title }}</h2>
+    <img class="nanoplot-figure" src="{{ plot.src }}" alt="{{ plot.title }}">
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}

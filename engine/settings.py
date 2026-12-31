@@ -93,6 +93,7 @@ INSTALLED_APPS = [
     "ProbabilityDom",
     "FastqSummary",
     "NanoQC",
+    "NanoPlot",
     "FastqFilter",
 ]
 
