@@ -22,3 +22,11 @@ class HomePageTests(TestCase):
         self.assertContains(response, "/fastqfilter")
         self.assertContains(response, "/nanoqc")
         self.assertContains(response, "/nanoplot")
+
+    def test_theme_control_is_on_shared_pages(self):
+        for name in ("index", "nanoplot", "nanoqc", "reversecomplement"):
+            response = self.client.get(reverse(name))
+            self.assertEqual(response.status_code, 200)
+            self.assertContains(response, 'data-theme-choice="paper"')
+            self.assertContains(response, 'id="theme-accent"')
+            self.assertContains(response, "hello/js/theme.js")

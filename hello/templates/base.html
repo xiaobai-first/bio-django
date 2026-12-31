@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="teal">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{% static 'hello/css/theme.css' %}">
+    <script type="text/javascript" src="{% static 'hello/js/theme.js' %}"></script>
     <script type="text/javascript" src="{% static 'hello/js/clickCopy.js' %}"></script>
     <script type="text/javascript" src="{% static 'hello/js/nav.js' %}" defer></script>
   </head>
@@ -24,6 +25,21 @@
         <nav class="site-nav" id="site-nav">
           <a href="/">Home</a>
           <a href="/db">Sequences</a>
+          <details class="nav-theme">
+            <summary>Theme</summary>
+            <div class="nav-theme-menu">
+              <p>Palette</p>
+              <button type="button" class="theme-choice" data-theme-choice="teal">Teal</button>
+              <button type="button" class="theme-choice" data-theme-choice="paper">Paper</button>
+              <button type="button" class="theme-choice" data-theme-choice="slate">Slate</button>
+              <button type="button" class="theme-choice" data-theme-choice="clay">Clay</button>
+              <label class="theme-accent-row" for="theme-accent">
+                Accent
+                <input type="color" id="theme-accent" value="#0f766e">
+              </label>
+              <button type="button" class="theme-reset" id="theme-accent-reset">Reset accent</button>
+            </div>
+          </details>
           <details class="nav-apps">
             <summary>Apps</summary>
             <div class="nav-apps-menu">
