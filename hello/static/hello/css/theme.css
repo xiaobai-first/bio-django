@@ -46,7 +46,8 @@ img {
   color: #f4f7f6;
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 100;
+  isolation: isolate;
 }
 
 .site-header-inner,
@@ -120,6 +121,7 @@ img {
 
 .nav-apps {
   position: relative;
+  z-index: 110;
 }
 
 .nav-apps summary {
@@ -134,15 +136,19 @@ img {
 .nav-apps-menu {
   position: absolute;
   top: calc(100% + 0.6rem);
-  left: 0;
-  min-width: 260px;
-  background: var(--surface);
+  right: 0;
+  left: auto;
+  min-width: 280px;
+  max-height: min(70vh, 32rem);
+  overflow: auto;
+  background: #ffffff;
+  opacity: 1;
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 40px rgba(16, 34, 38, 0.22);
   padding: 0.5rem;
   display: grid;
-  z-index: 30;
+  z-index: 120;
 }
 
 .nav-apps-menu a {
@@ -246,6 +252,8 @@ img {
 
 .tool-grid a {
   display: block;
+  position: relative;
+  z-index: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -449,6 +457,7 @@ th, td {
     padding: 0.8rem;
     flex-direction: column;
     align-items: stretch;
+    z-index: 130;
   }
 
   .site-nav.is-open {
@@ -457,8 +466,12 @@ th, td {
 
   .nav-apps-menu {
     position: static;
+    right: auto;
+    left: auto;
+    max-height: none;
     margin-top: 0.4rem;
     box-shadow: none;
+    background: #ffffff;
   }
 
   .tool-hero,
