@@ -8,6 +8,7 @@ import ConsensusSequence.views
 import Data.views
 import FastqFilter.views
 import FastqSummary.views
+import NanoQC.views
 import HammingDistance.views
 import ParamFibo.views
 import ParseMotif.views
@@ -37,6 +38,7 @@ urlpatterns = [
     path("probabilitydom", ProbabilityDom.views.HomeView.as_view(), name="probabilitydom"),
     path("fastqsummary", FastqSummary.views.HomeView.as_view(), name="fastqsummary"),
     path("fastqfilter", FastqFilter.views.HomeView.as_view(), name="fastqfilter"),
+    path("nanoqc", NanoQC.views.HomeView.as_view(), name="nanoqc"),
     path("admin/", admin.site.urls),
     path("dnaupload", Data.views.DNAView.as_view(), name="dnaupload"),
     path("rnaupload", Data.views.RNAView.as_view(), name="rnaupload"),

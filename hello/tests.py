@@ -20,3 +20,4 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse("index"))
         self.assertContains(response, "/fastqsummary")
         self.assertContains(response, "/fastqfilter")
+        self.assertContains(response, "/nanoqc")

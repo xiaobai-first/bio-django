@@ -399,6 +399,14 @@ th, td {
   border-bottom: 1px solid var(--line);
 }
 
+.qc-bar {
+  display: inline-block;
+  height: 0.7rem;
+  background: var(--accent);
+  border-radius: 999px;
+  min-width: 0.4rem;
+}
+
 .site-footer {
   background: #102226;
   color: #d7ece8;
