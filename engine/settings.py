@@ -42,7 +42,9 @@ def _published_hosts():
         host = value.replace("https://", "").replace("http://", "").split("/")[0]
         if host and host not in hosts:
             hosts.append(host)
-    if os.environ.get("VERCEL") and ".vercel.app" not in hosts:
+    # The published runtime may omit VERCEL and VERCEL_URL. The host still
+    # forwards the provider address, which is a *.vercel.app name.
+    if ".vercel.app" not in hosts:
         hosts.append(".vercel.app")
     return hosts
 
