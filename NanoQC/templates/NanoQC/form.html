@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>NanoQC</h1>
+      <p>Paste or upload nanopore FASTQ reads for quality-control checks, including nanoQC results.</p>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <form method="POST" enctype="multipart/form-data" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">FASTQ text</label>
+        <textarea rows="10" name="post" id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="field">
+        <label for="id_fastq_file">Or upload FASTQ</label>
+        <input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt">
+      </div>
+      <div class="field">
+        <label for="id_min_quality">Quality cutoff</label>
+        <input type="text" name="min_quality" id="id_min_quality" value="{{ min_quality }}">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  {% if result %}
+  <div class="result-card">
+    <h2>Overall QC</h2>
+    <div class="result-list">
+      <div>Read count: {{ result.read_count }}</div>
+      <div>Total bases: {{ result.total_bases }}</div>
+      <div>Min read length: {{ result.min_length }}</div>
+      <div>Max read length: {{ result.max_length }}</div>
+      <div>Mean read length: {{ result.mean_length|floatformat:2 }}</div>
+      <div>Median read length: {{ result.median_length|floatformat:2 }}</div>
+      <div>Mean quality: {{ result.mean_quality|floatformat:2 }}</div>
+      <div>Quality cutoff: {{ result.min_quality|floatformat:2 }}</div>
+      <div>Reads failing cutoff: {{ result.failing_count }}</div>
+      <div>Reads passing cutoff: {{ result.passing_count }}</div>
+    </div>
+  </div>
+
+  <div class="result-card">
+    <h2>nanoQC</h2>
+    <p>{{ result.nanoqc.message }}</p>
+    {% if result.nanoqc.ran %}
+    <div class="result-list">
+      <div>nanoQC version: {{ result.nanoqc.version }}</div>
+      <div>Reads used for nanoQC plots: {{ result.nanoqc.reads_used }}</div>
+      <div>nanoQC minimum length: {{ result.nanoqc.minlen }}</div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="result-card">
+    <h2>Length distribution</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Length bin</th>
+          <th>Reads</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for bin in result.length_bins %}
+        <tr>
+          <td>{{ bin.label }}</td>
+          <td>{{ bin.count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="result-card">
+    <h2>Quality by position</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Position</th>
+          <th>Reads</th>
+          <th>Mean quality</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in result.quality_by_position %}
+        <tr>
+          <td>{{ row.position }}</td>
+          <td>{{ row.coverage }}</td>
+          <td>{{ row.mean_quality|floatformat:2 }}</td>
+          <td><span class="qc-bar" style="width: {{ row.bar_width }}%"></span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="result-card">
+    <h2>Per-read QC</h2>
+    {% if result.per_read_truncated %}
+    <p>Showing the first 100 reads.</p>
+    {% endif %}
+    <table>
+      <thead>
+        <tr>
+          <th>Read</th>
+          <th>Length</th>
+          <th>Mean quality</th>
+          <th>Cutoff</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in result.per_read %}
+        <tr>
+          <td>{{ row.name }}</td>
+          <td>{{ row.length }}</td>
+          <td>{{ row.mean_quality|floatformat:2 }}</td>
+          <td>{% if row.passed %}Pass{% else %}Fail{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="result-card">
+    <h2>Reads failing cutoff</h2>
+    {% if result.failing_reads %}
+    <table>
+      <thead>
+        <tr>
+          <th>Read</th>
+          <th>Length</th>
+          <th>Mean quality</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in result.failing_reads %}
+        <tr>
+          <td>{{ row.name }}</td>
+          <td>{{ row.length }}</td>
+          <td>{{ row.mean_quality|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No reads failed the quality cutoff.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>FASTQ Filter</h1>
+      <p>Keep reads at or above a minimum length and a minimum mean Phred quality.</p>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <form method="POST" enctype="multipart/form-data" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">FASTQ text</label>
+        <textarea rows="10" name="post" id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="field">
+        <label for="id_fastq_file">Or upload FASTQ</label>
+        <input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt">
+      </div>
+      <div class="field">
+        <label for="id_min_length">Minimum length</label>
+        <input type="text" name="min_length" required id="id_min_length" value="{{ min_length }}">
+      </div>
+      <div class="field">
+        <label for="id_min_quality">Minimum mean quality</label>
+        <input type="text" name="min_quality" required id="id_min_quality" value="{{ min_quality }}">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  {% if result %}
+  <div class="result-card">
+    <h2>Reads passed: {{ result.passed_count }} of {{ result.input_count }}</h2>
+    <label for="output">Filtered FASTQ</label>
+    <textarea rows="10" id="output">{{ result.fastq }}</textarea>
+    <div class="result-actions">
+      <button type="button" class="button-secondary" onclick="clickCopy()">Copy</button>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

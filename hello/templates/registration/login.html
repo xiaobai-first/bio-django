@@ -1,20 +1,19 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container">
-  <div class="jumbotron text-center">
+<section class="page">
+  <div class="page-hero">
     <h1>Log in</h1>
     <p>Sequence uploads require a signed-in account.</p>
   </div>
-  <div class="row">
-    <div class="col-md-4"></div>
-    <div class="col-md-4">
-      <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
+  <div class="card login-card">
+    <form method="post" class="stack-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
         <button type="submit">Log in</button>
-      </form>
-    </div>
+      </div>
+    </form>
   </div>
-</div>
+</section>
 {% endblock %}

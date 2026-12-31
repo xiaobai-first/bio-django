@@ -3,6 +3,7 @@ Django settings for the Bioinformatics on Django project.
 """
 
 import os
+import secrets
 import sys
 from pathlib import Path
 
@@ -32,21 +33,43 @@ _load_dotenv(BASE_DIR / ".env")
 
 DEBUG = os.environ.get("DEBUG", "").strip().lower() in {"1", "true", "yes", "on"}
 
+def _published_hosts():
+    hosts = []
+    for name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        value = os.environ.get(name, "").strip()
+        if not value:
+            continue
+        host = value.replace("https://", "").replace("http://", "").split("/")[0]
+        if host and host not in hosts:
+            hosts.append(host)
+    if os.environ.get("VERCEL") and ".vercel.app" not in hosts:
+        hosts.append(".vercel.app")
+    return hosts
+
+
 SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
 if not SECRET_KEY:
     if "test" in sys.argv:
         SECRET_KEY = "test-only-insecure-secret-key"
     else:
-        raise ImproperlyConfigured(
-            "SECRET_KEY must be set in the environment (see .env.example)."
-        )
+        SECRET_KEY = secrets.token_urlsafe(50)
 
 _allowed = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1")
 ALLOWED_HOSTS = [host.strip() for host in _allowed.split(",") if host.strip()]
+for host in _published_hosts():
+    if host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(host)
 if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("ALLOWED_HOSTS must list at least one host.")
 if "*" in ALLOWED_HOSTS:
     raise ImproperlyConfigured("ALLOWED_HOSTS must not be '*'.")
+
+CSRF_TRUSTED_ORIGINS = []
+for host in ALLOWED_HOSTS:
+    if host.startswith("."):
+        CSRF_TRUSTED_ORIGINS.append(f"https://*{host}")
+    elif host not in {"localhost", "127.0.0.1"}:
+        CSRF_TRUSTED_ORIGINS.append(f"https://{host}")
 
 
 INSTALLED_APPS = [
@@ -68,6 +91,10 @@ INSTALLED_APPS = [
     "ParamFibo",
     "ParseMotif",
     "ProbabilityDom",
+    "FastqSummary",
+    "NanoQC",
+    "NanoPlot",
+    "FastqFilter",
 ]
 
 

@@ -2,35 +2,33 @@
 {% load static %}
 
 {% block content %}
-
-
-<div class="jumbotron text-center">
-  <div class="container">
-
-    <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-
-    <h1>Bioinformatics Toolbelt</h1><br>
-    <p>A collection of sequence manipulation and statistical utilities.
-    This Python application was built on the Django framework and deployed to a Heroku server.</p>
+<section class="home-hero">
+  <img src="{% static 'hello/img/dna.png' %}" alt="">
+  <div>
+    <h1>Bioinformatics Toolbelt</h1>
+    <p>Sequence manipulation, statistics, and FASTQ tools for DNA, RNA, peptides, and nanopore reads.</p>
   </div>
-</div>
+</section>
 
-<div class="container">
-  <div class="row">
-    <div class="col-md-2"></div>
-    <div class="col-md-8">
-      <br><p>
-        This site provides a collection of easy-to-use sequence manipulation tools. These tools can be used to manipulate
-        strings representing DNA, RNA, and peptide sequences for biomedical research. My intent is to add additional tools
-        and improve existing ones over time.
-      </p><br>
-      <p>
-        The Apps menu above will direct you to the various utilities on this site.
-        The Sequences module provides access to a database of peptide, DNA, and RNA example sequences.
-        Feel free to reach out to me with any questions, comments, or suggestions.
-      </p>
-    </div>
-    <div class="col-md-2"></div>
+<section class="home-body">
+  <div class="card">
+    <p>Use the Apps menu or the cards below. The Sequences library lists stored DNA, RNA, and peptide examples. Uploads require a signed-in account.</p>
   </div>
-</div>
+  <div class="tool-grid">
+    <a href="/reversecomplement"><strong>Reverse Complement</strong><span>Complement and reverse a DNA sequence.</span></a>
+    <a href="/computegc"><strong>GC Content</strong><span>Measure the GC fraction of a sequence.</span></a>
+    <a href="/consensussequence"><strong>Consensus Sequence</strong><span>Build a consensus from equal-length reads.</span></a>
+    <a href="/basedistribution"><strong>Base Distribution</strong><span>Count A, T, C, and G in a DNA sequence.</span></a>
+    <a href="/transcriber"><strong>Transcriber</strong><span>Convert DNA to RNA.</span></a>
+    <a href="/translator"><strong>Translator</strong><span>Translate a coding sequence to peptide.</span></a>
+    <a href="/hammingdistance"><strong>Hamming Distance</strong><span>Count differing positions in two sequences.</span></a>
+    <a href="/paramfibo"><strong>Parametric Fibonacci</strong><span>Model population growth over generations.</span></a>
+    <a href="/parsemotif"><strong>Parse Motif</strong><span>Find motif start positions in a sequence.</span></a>
+    <a href="/probabilitydom"><strong>Dominant Phenotype</strong><span>Compute the chance of a dominant offspring.</span></a>
+    <a href="/fastqsummary"><strong>FASTQ Summary</strong><span>Report read counts, lengths, and mean quality.</span></a>
+    <a href="/fastqfilter"><strong>FASTQ Filter</strong><span>Keep reads that meet length and quality cutoffs.</span></a>
+    <a href="/nanoqc"><strong>NanoQC</strong><span>Run nanopore FASTQ quality-control checks.</span></a>
+    <a href="/nanoplot"><strong>NanoPlot</strong><span>Plot nanopore FASTQ length, quality, and yield.</span></a>
+  </div>
+</section>
 {% endblock %}

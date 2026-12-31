@@ -1,6 +1,6 @@
 # Bioinformatics on Django
 
-A Django application with sequence manipulation and statistics tools: reverse complement, GC content, consensus, base distribution, transcription, translation, Hamming distance, parametric Fibonacci, motif search, and dominant-phenotype probability. Stored sequences can be listed publicly; uploads require a signed-in user.
+A Django application with sequence manipulation and statistics tools: reverse complement, GC content, consensus, base distribution, transcription, translation, Hamming distance, parametric Fibonacci, motif search, dominant-phenotype probability, FASTQ summary, FASTQ filtering, NanoQC, and NanoPlot. Stored sequences can be listed publicly; uploads require a signed-in user.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Use the Theme control in the header to choose Teal, Paper, Slate, or Clay, and to set a custom accent color. The choice is saved in the browser.
 
 `DEBUG` is off unless the environment sets it. `SECRET_KEY` must come from the environment. `ALLOWED_HOSTS` is a comma-separated list and defaults to `localhost,127.0.0.1`. Do not commit `.env`.
 
@@ -60,4 +60,8 @@ The suite covers each tool's `process.py` functions and the main pages, includin
 | `/paramfibo` | Parametric Fibonacci |
 | `/parsemotif` | Motif search |
 | `/probabilitydom` | Dominant phenotype probability |
+| `/fastqsummary` | FASTQ summary |
+| `/fastqfilter` | FASTQ filter |
+| `/nanoqc` | NanoQC FASTQ quality control |
+| `/nanoplot` | NanoPlot FASTQ plots and summary |
 | `/db` | Sequence listing |

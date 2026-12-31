@@ -1,59 +1,26 @@
 {% extends "base.html" %}
-{% load static %}
 
 {% block content %}
-
-<!--All HTML is contained in a container within this app-->
-<div class="container text-center">
-
-  <!--Jumbotron header for this page--> 
-  <div class="jumbotron text-center">
+<section class="tool-page">
+  <div class="page-hero">
     <h1>Upload a DNA sequence</h1>
+    <p>Save a named DNA sequence to the library.</p>
   </div>
-
-  <!--UI form for upload-->
-  <form method="POST">
-    <!--Validate input-->
-    {% csrf_token %}
-
-    <div class="row">
-
-      <!--Input name-->
-      <div class="col-md-1"></div>
-      <div class="col-md-1 text-right">
-        <p><label for="id_name">Name</label>
+  <div class="tool-card">
+    <form method="POST" class="tool-form">
+      {% csrf_token %}
+      <div class="field">
+        <label for="id_name">Name</label>
+        <input type="text" name="name" required id="id_name">
       </div>
-
-      <div class="col-md-8 text-left">
-        <input type="text" name="name" required id="id_name" /></p>
+      <div class="field">
+        <label for="id_sequence">Sequence</label>
+        <textarea rows="5" name="sequence" required id="id_sequence"></textarea>
       </div>
-
-    </div>
-
-    <div class="row">
-
-      <!--Input sequence-->
-      <div class="col-md-1"></div>
-      <div class="col-md-1 text-right">
-        <p><label for="id_sequence">Sequence</label>
-      </div>
-
-      <div class="col-md-8 text-left">
-        <textarea rows=5 cols=80 name="sequence" required id="id_sequence"></textarea></p>
-      </div>
-
-    </div>
-
-    <div class="row">
-
-      <!--Submit-->
-      <div class="col-md-8 text-right">
+      <div class="form-actions">
         <button type="submit">Submit</button>
       </div>
-
-    </div>
-
-  </form>
-</div>
-
+    </form>
+  </div>
+</section>
 {% endblock %}

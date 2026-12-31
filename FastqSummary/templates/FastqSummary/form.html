@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>FASTQ Summary</h1>
+      <p>Paste or upload FASTQ reads to report count, length, and mean quality.</p>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <form method="POST" enctype="multipart/form-data" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">FASTQ text</label>
+        <textarea rows="10" name="post" id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="field">
+        <label for="id_fastq_file">Or upload FASTQ</label>
+        <input type="file" name="fastq_file" id="id_fastq_file" accept=".fastq,.fq,.txt">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  {% if result %}
+  <div class="result-card">
+    <h2>Summary</h2>
+    <div class="result-list">
+      <div>Read count: {{ result.read_count }}</div>
+      <div>Total bases: {{ result.total_bases }}</div>
+      <div>Min read length: {{ result.min_length }}</div>
+      <div>Max read length: {{ result.max_length }}</div>
+      <div>Mean read length: {{ result.mean_length|floatformat:2 }}</div>
+      <div>Median read length: {{ result.median_length|floatformat:2 }}</div>
+      <div>Mean quality: {{ result.mean_quality|floatformat:2 }}</div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

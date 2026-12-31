@@ -2,50 +2,34 @@
 {% load static %}
 
 {% block content %}
-
-<!--Jumbotron header for this page-->
-<div class="jumbotron text-center">
-  <div class="container">
-      <img class="my-icon" src="{% static 'hello/img/dna.png'%}">
-    <h1>Compute GC Content</h1>
-  </div>
-</div>
-
-<div class="container text-center"><br><br>
-
-  <!--UI form for this page-->
-  <form method="POST">
-    <!--Input validation token for security-->
-    {% csrf_token %}
-    {% if error %}
-    <div class="alert alert-danger text-center" role="alert">{{ error }}</div>
-    {% endif %}
-
-    <div class="row">
-      <div class="col-md-1"></div>
-      <div class="col-md-2 text-right">
-        <label for="id_post">Input:</label>
-      </div>
-      <div class="col-md-8 text-left">
-        <!--Input-->
-        <textarea rows="3" cols="56" name="post" required id="id_post" />{{posted}}</textarea>
-      </div>
-    </div><br>
-    <!--Submit-->
-    <button type="submit">Submit</button>
-  </form><br>
-
-  <!--Output-->
-  <div class="row">
-    <div class="col-md-1"></div>
-    <div class="col-md-2 text-right">
-      <strong>GC Content:</strong>
-    </div>
-    <div class="col-md-8 text-left">
-      {{result}}
+<section class="tool-page">
+  <div class="tool-hero">
+    <img src="{% static 'hello/img/dna.png' %}" alt="">
+    <div>
+      <h1>Compute GC Content</h1>
+      <p>Report the fraction of G and C bases in a DNA or RNA sequence.</p>
     </div>
   </div>
 
-</div>
+  <div class="tool-card">
+    <form method="POST" class="tool-form">
+      {% csrf_token %}
+      {% if error %}
+      <div class="form-error" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="field">
+        <label for="id_post">Input</label>
+        <textarea rows="4" name="post" required id="id_post">{{ posted }}</textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
 
+  <div class="result-card">
+    <h2>GC Content</h2>
+    <p class="mono">{{ result }}</p>
+  </div>
+</section>
 {% endblock %}
