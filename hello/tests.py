@@ -30,3 +30,14 @@ class HomePageTests(TestCase):
             self.assertContains(response, 'data-theme-choice="paper"')
             self.assertContains(response, 'id="theme-accent"')
             self.assertContains(response, "hello/js/theme.js")
+
+    def test_published_host_is_allowed(self):
+        response = self.client.get(
+            reverse("index"),
+            HTTP_HOST="bioinformatics-toolbelt.apps.grok.bot",
+        )
+        self.assertEqual(response.status_code, 200)
+
+    def test_unknown_host_is_rejected(self):
+        response = self.client.get(reverse("index"), HTTP_HOST="evil.example")
+        self.assertEqual(response.status_code, 400)
