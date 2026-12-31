@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "3ec9c4a3a97341fa1a5ab52c2fd8ddf2472dd6a743dd4368cb2ea7d02628efd0"
+            "sha256": "51a8b309c75d3a5517eb180acd2a785dd694f7ef76171df2c985cd06271b2756"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -324,12 +324,12 @@
         },
         "plotly": {
             "hashes": [
-                "sha256:5e7383be226e870a05d0fded519221073d4c28576fe798cf9b8dd209150924d6",
-                "sha256:b8f1723ead232c788fd26f1d49d2635d99f0040fc3b4a2544c4d90c490af6e95"
+                "sha256:36bebe2f1bb13884774fe61689c329071446f6ce4a8927fb1f0d6fb24f581236",
+                "sha256:967ad33e8c704fed051800d11d985eb206a9c795c14206b30a6f463ed9c67d0d"
             ],
             "index": "pypi",
-            "markers": "python_version >= '3.10'",
-            "version": "==7.3.0"
+            "markers": "python_version >= '3.8'",
+            "version": "==6.9.0"
         },
         "psycopg2-binary": {
             "hashes": [
