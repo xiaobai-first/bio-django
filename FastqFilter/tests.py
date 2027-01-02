@@ -1,3 +1,5 @@
+import gzip
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
@@ -75,3 +77,23 @@ class FastqFilterViewTests(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Malformed FASTQ")
+
+    def test_gzip_uploads(self):
+        payload = gzip.compress(SAMPLE.encode("utf-8"))
+        for name in ("reads.fastq.gz", "reads.fq.gz"):
+            upload = SimpleUploadedFile(name, payload)
+            response = self.client.post(
+                reverse("fastqfilter"),
+                {"fastq_file": upload, "min_length": "5", "min_quality": "15"},
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertContains(response, "2 of 3")
+
+    def test_bad_gzip_shows_error(self):
+        upload = SimpleUploadedFile("reads.fq.gz", b"not gzip at all")
+        response = self.client.post(
+            reverse("fastqfilter"),
+            {"fastq_file": upload, "min_length": "5", "min_quality": "15"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "not valid gzip")

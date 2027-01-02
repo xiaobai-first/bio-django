@@ -1,8 +1,10 @@
+import gzip
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
-from .process import parse_fastq, summarize_fastq
+from .process import decode_fastq_bytes, parse_fastq, summarize_fastq
 
 
 SAMPLE = """@read1
@@ -66,3 +68,22 @@ class FastqSummaryViewTests(TestCase):
         response = self.client.post(reverse("fastqsummary"), {"post": "not a fastq"})
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Malformed FASTQ")
+
+    def test_gzip_uploads(self):
+        payload = gzip.compress(SAMPLE.encode("utf-8"))
+        for name in ("reads.fastq.gz", "reads.fq.gz", "reads.gz"):
+            upload = SimpleUploadedFile(name, payload)
+            response = self.client.post(reverse("fastqsummary"), {"fastq_file": upload})
+            self.assertEqual(response.status_code, 200)
+            self.assertContains(response, "Read count: 3")
+
+    def test_bad_gzip_shows_error(self):
+        upload = SimpleUploadedFile("reads.fastq.gz", b"\x1f\x8bnot-gzip")
+        response = self.client.post(reverse("fastqsummary"), {"fastq_file": upload})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "not valid gzip")
+
+    def test_decode_plain_and_gzip(self):
+        self.assertIn("@read1", decode_fastq_bytes(SAMPLE.encode("utf-8"), "reads.fastq"))
+        packed = gzip.compress(SAMPLE.encode("utf-8"))
+        self.assertIn("@read1", decode_fastq_bytes(packed, "reads.fastq.gz"))

@@ -9,7 +9,7 @@ def _fastq_text_from_request(form, uploaded):
     if uploaded:
         if uploaded.size > 2_000_000:
             raise ValueError("FASTQ input is too large. Limit is 2 MB.")
-        return decode_fastq_bytes(uploaded.read())
+        return decode_fastq_bytes(uploaded.read(), uploaded.name)
     return form.cleaned_data.get("post") or ""
 
 
